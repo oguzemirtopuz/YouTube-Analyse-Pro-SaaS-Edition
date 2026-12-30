@@ -28,3 +28,10 @@ search_*.py
 
 # ...but the real pytest suite is tracked
 !tests/test_*.py
+
+# Gizli ve yerel yapay zeka dosyalari
+GEMINI.md
+gemini.md
+.env
+.env.*
+!.env.example
