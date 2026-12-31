@@ -85,7 +85,31 @@ button, input, select { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   min-height: 480px;
+  width: 100%;
   background: var(--bg);
+}
+
+/* Tam ekran sekmede açıldığında arayüzü ortala */
+@media (min-width: 500px) {
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--surface-subtle);
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 16px;
+  }
+  .container {
+    width: 100%;
+    max-width: 520px;
+    min-height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
 }
 
 /* ── Header ── */
