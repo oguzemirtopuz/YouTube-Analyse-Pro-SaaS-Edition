@@ -359,7 +359,7 @@ a:hover {
 .main-content {
     flex: 1;
     height: 100vh;
-    padding: 32px 40px 96px;
+    padding: 32px 116px 108px 40px;
     overflow-y: auto;
     overflow-x: hidden;
     min-width: 0;

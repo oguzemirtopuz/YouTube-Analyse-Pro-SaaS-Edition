@@ -240,8 +240,13 @@ function render() {
         authView.innerHTML = renderLoginScreen();
         authView.style.display = 'block';
         if (appLayout) appLayout.style.display = 'none';
+        const chatEl = document.getElementById('chatbot-container');
+        if (chatEl) chatEl.style.display = 'none';
         return;
     }
+
+    const chatEl = document.getElementById('chatbot-container');
+    if (chatEl) chatEl.style.display = '';
 
     // 2. Show App Skeleton
     authView.style.display = 'none';
@@ -2751,11 +2756,15 @@ function renderChatbot() {
             </div>`;
     }
 
-    const normalStyle = `position:fixed;bottom:88px;right:24px;width:325px;height:460px;`;
+    const normalStyle = `position:fixed;bottom:70px;right:20px;width:325px;height:460px;`;
     const expandedStyle = `position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(660px,92vw);height:min(700px,88vh);`;
+    const showFab = state.currentView !== 'coach' || chatOpen;
 
     container.innerHTML = `
-        <div onclick="toggleChat()" style="position:fixed;bottom:22px;right:24px;height:40px;padding:0 14px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:4px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:7px;font-size:13px;font-weight:600;z-index:9999;">${chatOpen ? 'Kapat' : 'AI Koç'}</div>
+        ${showFab ? `<div onclick="toggleChat()" style="position:fixed;bottom:18px;right:20px;height:36px;padding:0 12px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:4px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;font-size:12.5px;font-weight:600;z-index:9999;" title="${t('coachTitle')}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>${chatOpen ? 'Kapat' : t('coachTitle')}</span>
+        </div>` : ''}
         <div style="${chatExpanded ? expandedStyle : normalStyle}background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;${chatOpen ? 'display:flex;' : 'display:none;'}flex-direction:column;z-index:9998;color:var(--ink);overflow:hidden;">
             <div style="padding:10px 12px;background:var(--surface-subtle);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
                 <div style="display:flex;align-items:center;gap:7px;">
