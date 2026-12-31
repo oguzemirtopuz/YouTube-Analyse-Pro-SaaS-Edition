@@ -338,16 +338,16 @@ async function findRabbitHole() {
       }
 
       htmlCards += `
-<div class="rabbit-card" style="background: rgba(10,20,30,0.8); border: 1px solid #06b6d4; border-radius: 12px; padding: 15px; margin-bottom: 15px;">
-    <h4 style="color: white; margin-bottom: 8px; font-size: 1.05rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${v.title}</h4>
-    <div style="margin-bottom: 8px; font-size: 0.85rem; color: #94a3b8;">
-        ${t('channel')}: <span style="color: #cbd5e1;">${v.channel}</span>
+<div class="rabbit-card">
+    <h4 style="color: var(--ink); margin-bottom: 6px; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${v.title}</h4>
+    <div style="margin-bottom: 8px; font-size: 11.5px; color: var(--muted);">
+        ${t('channel')}: <span style="color: var(--ink);">${v.channel}</span>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="background: linear-gradient(90deg, #f43f5e, #f97316); color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; box-shadow: 0 0 10px rgba(244,63,94,0.5);">
-            🔥 ${t('velocity')}: ${v.velocity} ${t('views_per_day')}
+        <span style="background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600;">
+            ${t('velocity')}: ${v.velocity} ${t('views_per_day')}
         </span>
-        <a href="${v.url}" target="_blank" style="color: #38bdf8; text-decoration: none; font-size: 0.8rem; font-weight: bold;">${t('watch')} ↗</a>
+        <a href="${v.url}" target="_blank" style="color: var(--accent-text); text-decoration: none; font-size: 11.5px; font-weight: 600;">${t('watch')}</a>
     </div>
     ${uyumlulukHtml}
 </div>`;
@@ -703,7 +703,7 @@ async function cloneVideo(eventOrData = null) {
 
       if (fikirler.length > 0) {
         fikirler.forEach(idea => {
-          htmlCards += `<div style="background: rgba(30,20,50,0.8); border: 1px solid #a855f7; border-radius: 12px; padding: 15px; margin-bottom: 15px;"><h4 style="color: white; margin-bottom: 8px; font-size: 1.1rem;">💡 ${idea.title || 'Başlık Yok'}</h4><div style="margin-bottom: 8px;"><span style="color: #f59e0b; font-size: 0.8rem; font-weight: bold;">KANCA (HOOK)</span><br><span style="color: #d8b4fe; font-size: 0.9rem;">"${idea.hook || 'Kanca Yok'}"</span></div><div><span style="color: #10b981; font-size: 0.8rem; font-weight: bold;">THUMBNAIL</span><br><span style="color: #94a3b8; font-size: 0.85rem;">${idea.thumbnail || 'Thumbnail önerisi yok'}</span></div></div>`;
+          htmlCards += `<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin-bottom: 8px;"><h4 style="color: var(--ink); margin-bottom: 6px; font-size: 13px;">${idea.title || 'Başlık Yok'}</h4><div style="margin-bottom: 6px;"><span style="color: var(--warn); font-size: 10.5px; font-weight: 700;">KANCA (HOOK)</span><br><span style="color: var(--ink); font-size: 12px;">"${idea.hook || 'Kanca Yok'}"</span></div><div><span style="color: var(--ok); font-size: 10.5px; font-weight: 700;">THUMBNAIL</span><br><span style="color: var(--muted); font-size: 11.5px;">${idea.thumbnail || 'Thumbnail önerisi yok'}</span></div></div>`;
         });
       }
 
@@ -1356,10 +1356,10 @@ function _renderDNAResult(data, videoData) {
   const dnaBadge = document.querySelector('#view-dna .result-badge');
   if (dnaBadge) {
     if (isEstimated) {
-      dnaBadge.textContent = '📊 Tahmini DNA Analizi (Meta Veri Bazlı)';
-      dnaBadge.style.background = 'linear-gradient(135deg,rgba(245,158,11,.18),rgba(234,179,8,.18))';
-      dnaBadge.style.borderColor = 'rgba(245,158,11,.5)';
-      dnaBadge.style.color = '#fbbf24';
+      dnaBadge.textContent = 'Tahmini DNA Analizi (Meta Veri Bazlı)';
+      dnaBadge.style.background = 'var(--warn-soft)';
+      dnaBadge.style.borderColor = 'var(--warn)';
+      dnaBadge.style.color = 'var(--warn)';
     } else {
       dnaBadge.textContent = '🧬 ' + t('dna_badge');
       dnaBadge.style.background = '';
@@ -1542,10 +1542,10 @@ function _renderChannelDNAResult(data) {
   const skipped  = data.skipped_count;
 
   const scoreRows = [
-    { label: 'Kanca',   val: avg.hook,      color: '#f43f5e' },
-    { label: 'Tempo',   val: avg.retention, color: '#06b6d4' },
-    { label: 'CTA',     val: avg.cta,       color: '#22c55e' },
-    { label: 'Duygu',   val: avg.emotion,   color: '#a855f7' },
+    { label: 'Kanca',   val: avg.hook,      color: 'var(--accent)' },
+    { label: 'Tempo',   val: avg.retention, color: 'var(--ink)' },
+    { label: 'CTA',     val: avg.cta,       color: 'var(--ok)' },
+    { label: 'Duygu',   val: avg.emotion,   color: 'var(--warn)' },
   ];
 
   let scoresHtml = scoreRows.map(function(r) {
@@ -1716,11 +1716,11 @@ if (elBtnInfo) elBtnInfo.addEventListener('click', async () => {
     `;
   } else {
     infoHtml = `
-      <div style="background: rgba(168, 85, 247, 0.1); border-left: 4px solid #a855f7; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-        <strong style="color: #d8b4fe; font-size: 14px;">${t('info_exp_mode')}</strong>
-        <p style="margin-top: 5px; color: #cbd5e1; font-size: 12px;">YouTube Ana Sayfası veya Arama sonuçlarındasın.</p>
-        <ul style="margin-top: 5px; padding-left: 15px; color: #94a3b8; font-size: 12px; list-style-type: disc;">
-          <li><strong>Matrix Vision:</strong> Trend videolar neon yeşil parlar.</li>
+      <div style="background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 10px; margin-bottom: 12px; border-radius: 4px;">
+        <strong style="color: var(--ink); font-size: 12.5px;">${t('info_exp_mode')}</strong>
+        <p style="margin-top: 4px; color: var(--muted); font-size: 12px;">YouTube Ana Sayfası veya Arama sonuçlarındasın.</p>
+        <ul style="margin-top: 5px; padding-left: 15px; color: var(--muted); font-size: 12px; list-style-type: disc;">
+          <li><strong>Matrix Vision:</strong> Trend videolar işaretlenir.</li>
           <li><strong>Kahinin Seçimi:</strong> Senin için seçtiğim 3 viral fırsatı gör.</li>
         </ul>
       </div>
@@ -1761,6 +1761,23 @@ elBtnReset.addEventListener('click', () => {
 
 elBtnRetry.addEventListener('click', () => showView('idle'));
 
+// ── Theme Toggle (Açık / Koyu) ───────────────────────────────────────────────
+function applyExtensionTheme(theme) {
+  const mode = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', mode);
+  try { localStorage.setItem('yt_theme', mode); } catch (e) { }
+  const btn = $('btn-theme-toggle');
+  if (btn) btn.textContent = mode === 'dark' ? 'Açık' : 'Koyu';
+}
+
+const elBtnThemeToggle = $('btn-theme-toggle');
+if (elBtnThemeToggle) {
+  elBtnThemeToggle.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyExtensionTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+}
+
 // ── Language Toggle Button ────────────────────────────────────────────────────
 const elBtnLangToggle = $('btn-lang-toggle');
 if (elBtnLangToggle) {
@@ -1770,19 +1787,12 @@ if (elBtnLangToggle) {
     // Re-apply dynamic stateful texts
     checkServer();
   });
-  // Hover glow effect
-  elBtnLangToggle.addEventListener('mouseenter', () => {
-    elBtnLangToggle.style.background = 'linear-gradient(135deg, rgba(56,189,248,0.3), rgba(168,85,247,0.3))';
-    elBtnLangToggle.style.borderColor = '#38bdf8';
-  });
-  elBtnLangToggle.addEventListener('mouseleave', () => {
-    elBtnLangToggle.style.background = 'linear-gradient(135deg, rgba(56,189,248,0.15), rgba(168,85,247,0.15))';
-    elBtnLangToggle.style.borderColor = 'rgba(56,189,248,0.4)';
-  });
 }
 
-// ── Init ─────────────────────────────────── ───────────────────────────────────
+// ── Init ─────────────────────────────────────────────────────────────────────
 (async () => {
+  // 0. Kayıtlı temayı uygula
+  try { applyExtensionTheme(localStorage.getItem('yt_theme') || 'light'); } catch (e) { }
   // 1. Önce dili yükle (storage'dan)
   await loadLang();
   // 2. UI'yi seçili dile göre güncelle

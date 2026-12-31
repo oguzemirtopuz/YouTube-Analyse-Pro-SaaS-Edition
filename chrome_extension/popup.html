@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,99 +8,87 @@
 </head>
 <body>
 <div class="container">
-  <!-- ── Header ── -->
-  <header class="header" style="display:flex; justify-content:space-between; align-items:center;">
+  <!-- Header -->
+  <header class="header">
     <div class="logo-wrap">
-      <span class="logo-icon">🚀</span>
+      <span class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <rect x="2" y="4" width="20" height="16" rx="1"></rect>
+          <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"></polygon>
+        </svg>
+      </span>
       <div>
         <div class="logo-title">YT Analyzer Pro</div>
         <div class="logo-sub" data-i18n="logo_sub">Viral Klonlama Motoru</div>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:8px;">
-      <!-- Language Toggle Button -->
-      <button id="btn-lang-toggle" type="button" title="Switch to English" style="
-        background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(168,85,247,0.15));
-        border: 1px solid rgba(56,189,248,0.4);
-        color: #38bdf8;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.05em;
-        cursor: pointer;
-        border-radius: 6px;
-        padding: 3px 8px;
-        transition: all 0.2s;
-        line-height: 1.5;
-      ">EN</button>
-      <button id="btn-info" type="button" data-i18n-title="btn_info_title" title="Nasıl Çalışır?" style="background:transparent; border:none; color:#38bdf8; font-size:18px; cursor:pointer; transition: color 0.2s;">ℹ️</button>
-      <button id="btn-fullscreen" type="button" data-i18n-title="btn_fullscreen_title" title="Open Fullscreen" style="background:transparent; border:none; color:#a855f7; font-size:18px; cursor:pointer; transition: color 0.2s;">⛶</button>
+    <div class="header-actions">
+      <button id="btn-theme-toggle" class="header-btn" type="button" title="Tema değiştir">Koyu</button>
+      <button id="btn-lang-toggle" class="header-btn" type="button" title="Switch to English">EN</button>
+      <button id="btn-info" class="header-btn" type="button" data-i18n-title="btn_info_title" title="Nasıl Çalışır?">?</button>
+      <button id="btn-fullscreen" class="header-btn" type="button" data-i18n-title="btn_fullscreen_title" title="Open Fullscreen">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      </button>
       <div id="status-dot" class="dot dot--checking" title="Checking server status..."></div>
     </div>
   </header>
 
-  <!-- ── Main Content ── -->
+  <!-- Main Content -->
   <main class="main">
 
     <!-- Login state -->
     <section id="view-login" class="view active">
-      <div class="hero-icon">🔐</div>
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="11" width="18" height="11" rx="1"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </div>
       <p class="hint-text" data-i18n="login_hint">Ekosisteme bağlanmak için giriş yapın.</p>
       <div class="form-group">
         <input type="text" id="login-username" class="input-field" data-i18n="login_username_ph" placeholder="Kullanıcı Adı" autocomplete="username" />
       </div>
-      <div class="form-group" style="margin-top:8px;">
+      <div class="form-group">
         <input type="password" id="login-password" class="input-field" data-i18n="login_password_ph" placeholder="Şifre" autocomplete="current-password" />
       </div>
-      <p id="login-error" class="error-msg" style="display:none; font-size:12px; margin-top:8px;"></p>
-      <button id="btn-login" class="btn btn--primary" type="button" style="margin-top:12px;">
+      <p id="login-error" class="error-msg" style="display:none;"></p>
+      <button id="btn-login" class="btn btn--primary" type="button">
         <span data-i18n="btn_login">Giriş Yap</span>
       </button>
     </section>
 
     <!-- Dashboard (Idle) state -->
     <section id="view-idle" class="view">
-      <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">
-        <div class="welcome-text" style="font-size:14px; color:#fff;"><span data-i18n="welcome_text">Hoş geldin,</span> <span id="dash-username" style="font-weight:bold; color:#00f2fe;">...</span></div>
-        <button id="btn-logout" class="btn-logout" type="button" data-i18n-title="btn_logout_title" title="Çıkış Yap" style="background:transparent; border:none; cursor:pointer; font-size:16px;">🚪</button>
+      <div class="dashboard-header">
+        <div class="welcome-text"><span data-i18n="welcome_text">Hoş geldin,</span> <span id="dash-username">...</span></div>
+        <button id="btn-logout" class="btn-logout" type="button" data-i18n-title="btn_logout_title" title="Çıkış Yap">Çıkış</button>
       </div>
-      
-      <div class="recent-analyses" style="margin-bottom:15px; text-align:left;">
-        <h3 class="recent-title" style="font-size:12px; color:#aaa; margin-bottom:8px; text-transform:uppercase;" data-i18n="recent_title">Son Analizlerim</h3>
-        <ul id="recent-list" class="recent-list" style="list-style:none; padding:0; margin:0; max-height:120px; overflow-y:auto; font-size:13px;">
-          <li class="recent-loading" style="color:#666; font-style:italic;" data-i18n="recent_loading">Yükleniyor...</li>
+
+      <div class="recent-analyses">
+        <h3 class="recent-title" data-i18n="recent_title">Son Analizlerim</h3>
+        <ul id="recent-list" class="recent-list">
+          <li class="recent-loading" style="color:var(--muted);" data-i18n="recent_loading">Yükleniyor...</li>
         </ul>
       </div>
 
-      <div class="rabbit-hole-section" style="margin-bottom:15px; text-align:left; background: rgba(20, 10, 30, 0.6); padding: 10px; border-radius: 8px; border: 1px solid #9c27b0;">
-        <h3 class="recent-title" style="font-size:12px; color:#e0b0ff; margin-bottom:8px; text-transform:uppercase;" data-i18n="rabbit_title">🐇 Tavşan Deliği (Niş Bulucu)</h3>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="rabbit-query" class="input-field" data-i18n="rabbit_placeholder" placeholder="Örn: Kripto Para" style="flex:1; margin:0; padding:6px 10px;" />
-          <button id="btn-rabbit" type="button" style="background:#9c27b0; color:#fff; border:none; border-radius:4px; padding:0 10px; cursor:pointer; font-weight:bold; transition: background 0.2s;" data-i18n="btn_rabbit">Bul</button>
+      <div class="rabbit-hole-section">
+        <h3 class="recent-title" data-i18n="rabbit_title">Tavşan Deliği (Niş Bulucu)</h3>
+        <div class="rabbit-hole-row">
+          <input type="text" id="rabbit-query" class="input-field" data-i18n="rabbit_placeholder" placeholder="Örn: Kripto Para" />
+          <button id="btn-rabbit" class="btn-rabbit" type="button" data-i18n="btn_rabbit">Bul</button>
         </div>
       </div>
 
-      <!-- Klonla + Tartış + DNA Analizi yan yana -->
-      <div id="clone-btn-group" style="display:flex; gap:8px; width:100%; flex-wrap:wrap;">
-        <button id="btn-clone" class="btn btn--primary" type="button" style="flex:1; min-width:80px;">
-          <span class="btn-icon">⚡</span>
-          <span data-i18n="btn_clone">🚀 Klonla</span>
+      <!-- Klonla + Tartış + DNA -->
+      <div id="clone-btn-group">
+        <button id="btn-clone" class="btn btn--primary" type="button">
+          <span data-i18n="btn_clone">Klonla</span>
         </button>
-        <button id="btn-debate" class="btn btn--debate" type="button" style="flex:1; min-width:70px;" data-i18n="btn_debate">
-          ⚔️ Tartış
-        </button>
-        <button id="btn-dna" class="btn btn--dna" type="button" style="flex:1; min-width:70px;" data-i18n="btn_dna">
-          🧬 DNA
-        </button>
+        <button id="btn-debate" class="btn btn--debate" type="button" data-i18n="btn_debate">Tartış</button>
+        <button id="btn-dna" class="btn btn--dna" type="button" data-i18n="btn_dna">DNA</button>
       </div>
 
       <!-- Gerilla Stratejisi + Başarı Formülü -->
-      <div id="channel-btn-group" style="display:none; gap:8px; width:100%; flex-direction:row; flex-wrap:wrap;">
-        <button id="btn-analyze" style="flex:1; padding: 14px 8px; background: linear-gradient(90deg, #ef4444, #f59e0b); border: none; border-radius: 10px; color: white; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);" data-i18n="btn_analyze">
-            ⚔️ Gerilla Stratejisi
-        </button>
-        <button id="btn-channel-dna" style="flex:1; padding: 14px 8px; background: linear-gradient(90deg, #06b6d4, #a855f7); border: none; border-radius: 10px; color: white; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 6px 20px rgba(168,85,247,0.3);" data-i18n="btn_channel_dna">
-            📊 Başarı Formülü
-        </button>
+      <div id="channel-btn-group" style="display:none;">
+        <button id="btn-analyze" class="btn btn--primary" type="button" data-i18n="btn_analyze">Gerilla Stratejisi</button>
+        <button id="btn-channel-dna" class="btn btn--dna" type="button" data-i18n="btn_channel_dna">Başarı Formülü</button>
       </div>
     </section>
 
@@ -113,279 +101,167 @@
 
     <!-- Result state -->
     <section id="view-result" class="view">
-      <div class="result-badge" data-i18n="result_badge">✅ Konsept Hazır!</div>
-      <div id="video-thumb-wrap" class="thumb-wrap" style="display:none">
+      <div class="result-badge" data-i18n="result_badge">Konsept Hazır</div>
+      <div id="video-thumb-wrap" class="thumb-wrap" style="display:none;">
         <img id="video-thumb" class="thumb-img" src="" alt="thumbnail" />
         <div id="video-meta" class="thumb-meta"></div>
       </div>
       <div id="result-content" class="result-content"></div>
-      <button id="btn-reset" class="btn btn--ghost" type="button" data-i18n="btn_reset">
-        ↩ Yeni Video
-      </button>
+      <button id="btn-reset" class="btn btn--ghost" type="button" data-i18n="btn_reset">Yeni Video</button>
     </section>
 
     <!-- Debate Result state -->
     <section id="view-debate" class="view">
-      <div class="result-badge" style="background:linear-gradient(135deg,rgba(234,179,8,.18),rgba(249,115,22,.18));border-color:rgba(234,179,8,.5);color:#fbbf24;" data-i18n="debate_badge">⚔️ Tartışma Tamamlandı!</div>
+      <div class="result-badge" data-i18n="debate_badge">Tartışma Tamamlandı</div>
 
-      <!-- Brawl Cards: Critic vs Mage -->
-      <div style="width:100%; display:flex; gap:8px; margin-top:4px;">
-        <!-- Persona A -->
+      <div style="width:100%; display:flex; gap:6px;">
         <div class="debate-persona-card debate-card--critic">
-          <div class="debate-persona-label" data-i18n="debate_critic_label">🔬 Eleştirmen</div>
+          <div class="debate-persona-label" data-i18n="debate_critic_label">Eleştirmen</div>
           <p id="debate-critic-summary" class="debate-persona-text"></p>
         </div>
-        <!-- Persona B -->
         <div class="debate-persona-card debate-card--wizard">
-          <div class="debate-persona-label" data-i18n="debate_wizard_label">🪄 Büyücü</div>
+          <div class="debate-persona-label" data-i18n="debate_wizard_label">Büyücü</div>
           <p id="debate-wizard-summary" class="debate-persona-text"></p>
         </div>
       </div>
 
-      <!-- Winning Idea -->
       <div class="debate-winner-card">
-        <div class="debate-winner-label" data-i18n="debate_winner_label">🏆 KAZANAN FİKİR</div>
+        <div class="debate-winner-label" data-i18n="debate_winner_label">Kazanan Fikir</div>
         <div class="debate-winner-title" id="debate-winner-title"></div>
         <div class="debate-winner-section">
           <span class="debate-winner-tag" data-i18n="debate_hook_tag">KANCA</span>
           <p id="debate-winner-hook" class="debate-winner-body"></p>
         </div>
         <div class="debate-winner-section">
-          <span class="debate-winner-tag" style="background:rgba(16,185,129,.2);color:#34d399;border-color:rgba(16,185,129,.4);">THUMBNAIL</span>
+          <span class="debate-winner-tag">THUMBNAIL</span>
           <p id="debate-winner-thumb" class="debate-winner-body"></p>
         </div>
       </div>
 
-      <button id="btn-debate-reset" class="btn btn--ghost" type="button" data-i18n="btn_debate_reset">
-        ↩ Yeni Video
-      </button>
+      <button id="btn-debate-reset" class="btn btn--ghost" type="button" data-i18n="btn_debate_reset">Yeni Video</button>
     </section>
 
     <!-- DNA Analysis Result state -->
     <section id="view-dna" class="view">
-      <div class="result-badge" style="background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(168,85,247,.18));border-color:rgba(6,182,212,.5);color:#67e8f9;" data-i18n="dna_badge">🧬 DNA Analizi Tamamlandı!</div>
+      <div class="result-badge" data-i18n="dna_badge">DNA Analizi Tamamlandı</div>
 
-      <!-- 4'lü Puan Tablosu -->
       <div class="dna-score-grid" id="dna-score-grid">
         <div class="dna-score-card" id="dna-card-hook">
-          <div class="dna-score-icon">🪝</div>
           <div class="dna-score-label" data-i18n="dna_hook_label">KANCA</div>
           <div class="dna-score-value" id="dna-val-hook">—</div>
-          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-hook" style="background:linear-gradient(90deg,#f43f5e,#f97316);"></div></div>
+          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-hook"></div></div>
         </div>
         <div class="dna-score-card" id="dna-card-retention">
-          <div class="dna-score-icon">⏱️</div>
           <div class="dna-score-label" data-i18n="dna_tempo_label">TEMPO</div>
           <div class="dna-score-value" id="dna-val-retention">—</div>
-          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-retention" style="background:linear-gradient(90deg,#06b6d4,#22d3ee);"></div></div>
+          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-retention"></div></div>
         </div>
         <div class="dna-score-card" id="dna-card-cta">
-          <div class="dna-score-icon">📣</div>
           <div class="dna-score-label" data-i18n="dna_cta_label">CTA</div>
           <div class="dna-score-value" id="dna-val-cta">—</div>
-          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-cta" style="background:linear-gradient(90deg,#22c55e,#86efac);"></div></div>
+          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-cta"></div></div>
         </div>
         <div class="dna-score-card" id="dna-card-emotion">
-          <div class="dna-score-icon">💥</div>
           <div class="dna-score-label" data-i18n="dna_emotion_label">DUYGU</div>
           <div class="dna-score-value" id="dna-val-emotion">—</div>
-          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-emotion" style="background:linear-gradient(90deg,#a855f7,#d8b4fe);"></div></div>
+          <div class="dna-score-bar-wrap"><div class="dna-score-bar" id="dna-bar-emotion"></div></div>
         </div>
       </div>
 
-      <!-- ℹ️ Nasıl Hesaplanır? (Collapsible) -->
-      <div id="dna-howto-wrap" style="margin: 6px 0 4px 0;">
-        <button id="btn-dna-howto" type="button" style="
-          width:100%; display:flex; align-items:center; justify-content:space-between;
-          background:rgba(6,182,212,0.07); border:1px solid rgba(6,182,212,0.22);
-          border-radius:8px; padding:7px 11px; cursor:pointer; color:#67e8f9;
-          font-size:11.5px; font-weight:600; letter-spacing:0.02em;
-        ">
-          <span data-i18n="dna_howto_btn">ℹ️ Puan nasıl hesaplanır?</span>
-          <span id="dna-howto-arrow" style="transition:transform 0.25s;">▾</span>
+      <div id="dna-howto-wrap">
+        <button id="btn-dna-howto" class="dna-howto-btn" type="button">
+          <span data-i18n="dna_howto_btn">Puan nasıl hesaplanır?</span>
+          <span id="dna-howto-arrow">▾</span>
         </button>
-        <div id="dna-howto-body" style="display:none; margin-top:4px; padding:10px 12px;
-          background:rgba(6,182,212,0.06); border:1px solid rgba(6,182,212,0.18);
-          border-radius:8px; font-size:11.5px; color:#cbd5e1; line-height:1.65;">
-
-          <div style="margin-bottom:8px;">
-            <span style="color:#f43f5e; font-weight:700;">🪝 Kanca ×0.40</span> — Girişin ilk %20'sindeki soru, ünlem ve "power word" yoğunluğunu ölçer.<br>
-            <span style="color:#06b6d4; font-weight:700;">⏱️ Tempo ×0.40</span> — Cümle uzunluğu varyansı ve geçiş hızını analiz eder.<br>
-            <span style="color:#a855f7; font-weight:700;">💥 Duygu ×0.10</span> — Duygusal kelime yoğunluğunu tarar.<br>
-            <span style="color:#22c55e; font-weight:700;">📣 CTA ×0.10</span> — Harekete geçirici cümle güçünü ölçer.</div>
-
-          <div style="padding:7px 9px; background:rgba(249,115,22,0.1); border-left:3px solid #f97316;
-            border-radius:4px; margin-bottom:8px; color:#fed7aa;">
-            <strong style="color:#fb923c;">🔥 Viral Canavar Bonusu:</strong>
-            Kanca &gt;75 VE Tempo &gt;75 ise "Synergy Bonus" olarak <strong>+20 puan</strong> eklenir.
-            Bu, gerçek viral içeriklerin iki ana motorunu ödüllendirir.</div>
-
-          <div style="padding:7px 9px; background:rgba(168,85,247,0.1); border-left:3px solid #a855f7;
-            border-radius:4px; margin-bottom:6px; color:#e9d5ff;">
-            <strong style="color:#c084fc;">🛡️ Elite Koruma:</strong>
-            Kanca ≥ 80 VE Tempo ≥ 80 ise CTA ve Duygu puanları en az <strong>50 kredi</strong> alır.
-            Güçlü çekirdek içerikler, eksik CTA nedeniyle haksız ceza almaz.</div>
-
-          <div style="font-size:11px; color:#64748b;">
-            👑 90+ Efsanevi  |  🔥 75–89 Viral  |  ✅ 50–74 Güçlü  |  ⚠️ 0–49 Geliştir</div>
+        <div id="dna-howto-body" class="dna-howto-body">
+          <div style="margin-bottom:6px;">
+            <strong style="color:var(--ink);">Kanca ×0.40</strong> — Girişin ilk %20'sindeki soru, ünlem ve güçlü kelime yoğunluğunu ölçer.<br>
+            <strong style="color:var(--ink);">Tempo ×0.40</strong> — Cümle uzunluğu varyansı ve geçiş hızını analiz eder.<br>
+            <strong style="color:var(--ink);">Duygu ×0.10</strong> — Duygusal kelime yoğunluğunu tarar.<br>
+            <strong style="color:var(--ink);">CTA ×0.10</strong> — Harekete geçirici cümle gücünü ölçer.
+          </div>
+          <div style="padding-top:6px;border-top:1px solid var(--line);margin-bottom:4px;">
+            <strong style="color:var(--ink);">Viral Canavar Bonusu:</strong> Kanca &gt;75 ve Tempo &gt;75 ise +20 puan eklenir.
+          </div>
+          <div style="margin-bottom:4px;">
+            <strong style="color:var(--ink);">Elite Koruma:</strong> Kanca ≥80 ve Tempo ≥80 ise CTA ve Duygu en az 50 kredi alır.
+          </div>
+          <div style="font-size:11px;">90+ Efsanevi | 75–89 Viral | 50–74 Güçlü | 0–49 Geliştir</div>
         </div>
       </div>
 
-      <!-- Viral Anatomi / DNA açıklaması -->
       <div id="dna-anatomy-section" class="dna-anatomy-box" style="display:none;">
-        <div class="dna-section-label" data-i18n="dna_anatomy_label">🔬 VİRAL ANATOMİ (DNA Özeti)</div>
+        <div class="dna-section-label" data-i18n="dna_anatomy_label">Viral Anatomi (DNA Özeti)</div>
         <div id="dna-anatomy-text" class="dna-anatomy-text"></div>
       </div>
 
-      <!-- Master Prompt -->
       <div id="dna-prompt-section" class="dna-prompt-box" style="display:none;">
-        <div class="dna-section-label" data-i18n="dna_prompt_label">🔑 DNA MASTER PROMPT</div>
+        <div class="dna-section-label" data-i18n="dna_prompt_label">DNA Master Prompt</div>
         <div id="dna-prompt-text" class="dna-prompt-text"></div>
-        <button id="btn-copy-dna-prompt" class="btn-copy-dna" data-i18n="btn_copy_dna">
-          📋 DNA PROMPT'U KOPYALA
-        </button>
+        <button id="btn-copy-dna-prompt" class="btn-copy-dna" type="button" data-i18n="btn_copy_dna">DNA Prompt'u Kopyala</button>
       </div>
 
-      <button id="btn-dna-reset" class="btn btn--ghost" type="button" style="margin-top:12px;" data-i18n="btn_dna_reset">
-        ↩ Yeni Video
-      </button>
+      <button id="btn-dna-reset" class="btn btn--ghost" type="button" data-i18n="btn_dna_reset">Yeni Video</button>
     </section>
 
     <!-- Error state -->
     <section id="view-error" class="view">
-      <div class="error-icon">⚠️</div>
+      <div class="error-icon">!</div>
       <p id="error-title" class="error-title" data-i18n="error_default_title">Bir hata oluştu</p>
       <p id="error-msg" class="error-msg"></p>
-      <button id="btn-retry" class="btn btn--ghost" type="button" data-i18n="btn_retry">
-        ↩ Tekrar Dene
-      </button>
+      <button id="btn-retry" class="btn btn--ghost" type="button" data-i18n="btn_retry">Tekrar Dene</button>
     </section>
 
-    <!-- info state -->
+    <!-- Info state -->
     <section id="view-info" class="view">
-      <div style="text-align:left; color:#e2e8f0; font-size:13px; max-height:420px; overflow-y:auto; padding-right:4px;">
+      <div class="info-scroll">
+        <h2 style="color:var(--ink); margin-bottom:10px; font-size:14px;" data-i18n="info_title">YT Analiz Pro — Buton Rehberi</h2>
 
-        <h2 style="color:#00f2fe; margin-bottom:12px; font-size:15px; display:flex; align-items:center; gap:6px;" data-i18n="info_title">
-          ℹ️ YT Analiz Pro — Buton Rehberi
-        </h2>
-
-        <!-- VIDEO SAYFASI BUTONLARI -->
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;" data-i18n="info_video_btns">
-          🎥 Video sayfasında görünen butonlar
+        <div class="info-section-label" data-i18n="info_video_btns">Video sayfasında görünen butonlar</div>
+        <div class="info-card">
+          <div class="info-card-title">Klonla</div>
+          <div class="info-card-desc" data-i18n="info_clone_desc">Açık YouTube videosunu analiz eder ve kanalınıza özel 3 viral içerik fikri üretir. Her fikir; başlık, kanca cümlesi ve thumbnail önerisi içerir.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Tartış</div>
+          <div class="info-card-desc" data-i18n="info_debate_desc">İki farklı AI kişiliğini (Acımasız Eleştirmen ve Viral Büyücü) karşılaştırır ve tek bir kazanan fikir sentezler.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">DNA</div>
+          <div class="info-card-desc" data-i18n="info_dna_desc">Videonun altyazısını analiz ederek Kanca, Tempo, CTA ve Duygu puanlarını çıkarır ve Master Prompt üretir.</div>
         </div>
 
-        <!-- Klonla -->
-        <div style="background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.3); border-radius:10px; padding:10px 12px; margin-bottom:8px;">
-          <div style="font-weight:800; color:#818cf8; margin-bottom:4px; font-size:13px;">⚡ Klonla</div>
-          <div style="color:#cbd5e1; font-size:12px; line-height:1.55;" data-i18n="info_clone_desc">
-            Açık YouTube videosunu analiz eder ve kanalınıza özel <strong>3 viral içerik fikri</strong> üretir. Her fikir;
-            bir başlık, kanca cümlesi ve thumbnail önerisi içerir.
-            Sistem videonun izlenme sayısına göre onu otomatik olarak
-            <strong>5 katmana</strong> (Dead / Potential / Rising / Viral / Mega Viral) sınıflandırır.
-          </div>
+        <div class="info-section-label" data-i18n="info_channel_btns">Kanal sayfasında görünen butonlar</div>
+        <div class="info-card">
+          <div class="info-card-title">Gerilla Stratejisi</div>
+          <div class="info-card-desc" data-i18n="info_guerrilla_desc">Rakip kanaldaki en hızlı ivmelenen videoları tespit eder ve içerik boşluklarını gösterir.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Başarı Formülü (Kanal DNA)</div>
+          <div class="info-card-desc" data-i18n="info_channel_dna_desc">Kanalın son 5 videosunun DNA puanlarını hesaplar ve başarı formülünü özetler.</div>
         </div>
 
-        <!-- Tartış -->
-        <div style="background:rgba(234,179,8,0.09); border:1px solid rgba(234,179,8,0.3); border-radius:10px; padding:10px 12px; margin-bottom:8px;">
-          <div style="font-weight:800; color:#fbbf24; margin-bottom:4px; font-size:13px;">⚔️ Tartış</div>
-          <div style="color:#cbd5e1; font-size:12px; line-height:1.55;" data-i18n="info_debate_desc">
-            İki farklı AI kişiliğini birbirine karşı koyar:
-            <strong style="color:#f87171;">🔬 Acımasız Eleştirmen</strong> (neyin işe yaramayacağını söyler) ve
-            <strong style="color:#a78bfa;">🪄 Viral Büyücü</strong> (yüksek potansiyelli öneriyi sunar).
-            En güçlü tek fikir 🏆 "Kazanan Fikir" olarak sentezlenir.
-          </div>
+        <div class="info-section-label" data-i18n="info_always_btns">Her zaman görünen araçlar</div>
+        <div class="info-card">
+          <div class="info-card-title">Tavşan Deliği (Niş Bulucu)</div>
+          <div class="info-card-desc" data-i18n="info_rabbit_desc">Girilen anahtar kelimedeki en hızlı yükselen videoları tespit eder ve klonlanabilir fikirler sunar.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Matrix Vision (Otomatik)</div>
+          <div class="info-card-desc" data-i18n="info_matrix_desc">YouTube ana sayfasında yüksek izlenme hızına ulaşan videoları otomatik işaretler.</div>
         </div>
 
-        <!-- DNA -->
-        <div style="background:rgba(6,182,212,0.09); border:1px solid rgba(6,182,212,0.3); border-radius:10px; padding:10px 12px; margin-bottom:8px;">
-          <div style="font-weight:800; color:#67e8f9; margin-bottom:4px; font-size:13px;">🧬 DNA</div>
-          <div style="color:#cbd5e1; font-size:12px; line-height:1.55;" data-i18n="info_dna_desc">
-            Videonun altyazısını analiz ederek 4 puan ölçer:
-            <span style="color:#f43f5e;">🪝 Kanca</span> (ilk %20),
-            <span style="color:#06b6d4;">⏱️ Tempo</span> (ritim),
-            <span style="color:#22c55e;">📣 CTA</span> (aksiyon çağrısı),
-            <span style="color:#a855f7;">💥 Duygu</span>.
-            Ardından bu yapıyı başka bir AI'ya vererek aynı kalitede içerik üretmenizi sağlayan
-            <strong>Master Prompt</strong> oluşturulur.
-            Altyazı yoksa başlık ve açıklamadan <strong>tahmini analiz</strong> yapılır (sarı uyarı gösterilir).
-          </div>
+        <div class="info-section-label" data-i18n="info_dna_method">DNA Puan Metodolojisi</div>
+        <div class="info-card">
+          <div class="info-card-desc" data-i18n="info_dna_method_desc">Kanca ×0.40 + Tempo ×0.40 + Duygu ×0.10 + CTA ×0.10. Viral Canavar Bonusu (+20) ve Elite Koruma uygulanır.</div>
         </div>
-
-        <!-- KANAL SAYFASI BUTONLARI -->
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin:10px 0 6px 0;" data-i18n="info_channel_btns">
-          📺 Kanal sayfasında görünen butonlar
-        </div>
-
-        <!-- Gerilla Stratejisi -->
-        <div style="background:rgba(239,68,68,0.09); border:1px solid rgba(239,68,68,0.3); border-radius:10px; padding:10px 12px; margin-bottom:8px;">
-          <div style="font-weight:800; color:#f87171; margin-bottom:4px; font-size:13px;">⚔️ Gerilla Stratejisi</div>
-          <div style="color:#cbd5e1; font-size:12px; line-height:1.55;" data-i18n="info_guerrilla_desc">
-            Bir rakip kanalın sayfasındayken çalışır. Bu kanalda en hızlı ivmelenen videoları tespit eder
-            ve size "<strong>Rakibin neyi doğru yapıyor?</strong>" sorusunun yanıtını verir.
-            Kanallar arası içerik boşluklarını görmek için idealdir.
-          </div>
-        </div>
-
-        <!-- Başarı Formülü -->
-        <div style="background:rgba(6,182,212,0.09); border:1px solid rgba(6,182,212,0.3); border-radius:10px; padding:10px 12px; margin-bottom:8px;">
-          <div style="font-weight:800; color:#22d3ee; margin-bottom:4px; font-size:13px;">📊 Başarı Formülü (Kanal DNA)</div>
-          <div style="color:#cbd5e1; font-size:12px; line-height:1.55;" data-i18n="info_channel_dna_desc">
-            Kanalın son 5 videosunu otomatik olarak analiz eder.
-            Her videonun DNA puanını hesaplar ve kanalın ortalama
-            <strong>Kanca, Tempo, CTA ve Duygu</strong> skorlarını çıkarır.
-            Groq AI, bu verilerden kanalın "Başarı Formülü"'nü üç-dört cümleyle özetler.
-          </div>
-        </div>
-
-        <!-- Diğer Araçlar -->
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin:10px 0 6px 0;" data-i18n="info_always_btns">
-          🛠️ Her zaman görünen araçlar
-        </div>
-
-        <!-- Tavşan Deliği -->
-        <div style="background:rgba(156,39,176,0.1); border:1px solid rgba(156,39,176,0.35); border-radius:10px; padding:10px 12px; margin-bottom:8px;">
-          <div style="font-weight:800; color:#d946ef; margin-bottom:4px; font-size:13px;">🐇 Tavşan Deliği (Niş Bulucu)</div>
-          <div style="color:#cbd5e1; font-size:12px; line-height:1.55;" data-i18n="info_rabbit_desc">
-            Arama kutusu: bir anahtar kelime yazın (örn: "Kripto Para").
-            Sistem, o nişdeki en hızlı ivmelenen (<strong>Outlier</strong>) videoyu tespit eder
-            ve size klonlanabilir içerik fikirleri sunar.
-            Trend bir konuya girmeden önce görme aracı olarak kullanın.
-          </div>
-        </div>
-
-        <!-- Matrix Vision -->
-        <div style="background:rgba(57,255,20,0.06); border:1px solid rgba(57,255,20,0.22); border-radius:10px; padding:10px 12px; margin-bottom:10px;">
-          <div style="font-weight:800; color:#4ade80; margin-bottom:4px; font-size:13px;">🟢 Matrix Vision (Otomatik)</div>
-          <div style="color:#cbd5e1; font-size:12px; line-height:1.55;" data-i18n="info_matrix_desc">
-            Herhangi bir butona basmadan çalışır. YouTube ana sayfasında gezinirken,
-            saatte <strong>5.000+ izlenme</strong> hızına ulaşan videolara otomatik olarak
-            🔥 TREND rozeti ve yeşil neon çerçeve ekler.
-            Viral içerikleri tek bakışta tanımanızı sağlar.
-          </div>
-        </div>
-
-        <!-- DNA Puan Metodolojisi -->
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin:4px 0 6px 0;" data-i18n="info_dna_method">
-          🧬 DNA Puan Metodolojisi
-        </div>
-        <div style="background:rgba(99,102,241,0.07); border:1px solid rgba(99,102,241,0.22); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:12px; color:#cbd5e1; line-height:1.6;" data-i18n="info_dna_method_desc">
-          Genel DNA Skoru basit ortalama değildir. Viral başarı bilimine göre ağırlıklandırılmıştır:<br><br>
-          <span style="color:#f43f5e;">Kanca ×0.40</span> + <span style="color:#06b6d4;">Tempo ×0.40</span> + <span style="color:#a855f7;">Duygu ×0.10</span> + <span style="color:#22c55e;">CTA ×0.10</span><br><br>
-          🔥 <strong>Viral Canavar Bonusu:</strong> Kanca ve Tempo ikisi birden &gt;75 ise +20 puan.<br>
-          🛡️ <strong>Elite Koruma:</strong> İkisi birden ≥80 ise CTA/Duygu minimum 50 kredi alır.<br>
-          👑 90+ Efsanevi  🔥 75-89 Viral  ✅ 50-74 Güçlü  ⚠️ 0-49 Geliştir
-        </div>
-
       </div>
-      <button id="btn-info-close" class="btn btn--ghost" type="button" style="margin-top:12px;" data-i18n="btn_info_close">
-        ↩ Geri Dön
-      </button>
+      <button id="btn-info-close" class="btn btn--ghost" type="button" data-i18n="btn_info_close">Geri Dön</button>
     </section>
-
 
   </main>
 
-  <!-- ── Footer ── -->
+  <!-- Footer -->
   <footer class="footer">
     <span><span data-i18n="footer_server">Sunucu:</span> <code>127.0.0.1:8000</code></span>
     <span id="server-status-label" class="server-status" data-i18n="server_checking">Kontrol ediliyor...</span>

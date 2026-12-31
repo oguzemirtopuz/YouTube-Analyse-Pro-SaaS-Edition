@@ -1,26 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <title>YouTube Analiz Pro — ViralCut</title>
+    <title>YouTube Analiz Pro</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600;800&display=swap"
-        rel="stylesheet">
+    <!-- İlk boyamadan önce kayıtlı temayı uygula (yanıp sönmeyi önler) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('yt_theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/App.css">
 </head>
 
 <body>
-    <!-- Auth Screen (Login/Register) -->
+    <!-- Oturum Ekranı (Giriş / Kayıt) -->
     <div id="view-auth" style="display: none;"></div>
 
-    <!-- Main App Shell -->
+    <!-- Ana Uygulama Kabuğu -->
     <div id="app-layout" class="app-shell" style="display: none;">
-        <!-- Fixed Sidebar Container -->
+        <!-- Sol Gezinme Rayı -->
         <div id="sidebar-container"></div>
 
-        <!-- Dynamic Content Area -->
+        <!-- Dinamik İçerik Alanı -->
         <main id="main-content" class="main-content view-enter">
             <div id="view-dashboard" style="display: none;"></div>
             <div id="view-analyze" style="display: none;"></div>

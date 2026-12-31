@@ -1103,6 +1103,11 @@ async def content_finder(request: Request):
                     })
         except Exception as e:
             traceback.print_exc()
+            try:
+                from app.services.dependency_guard import invalidate_upgrade_stamp
+                invalidate_upgrade_stamp(APP_DIR)
+            except Exception:
+                pass
             return {"error": f"Error during YouTube search: {str(e)[:100]}"}
 
         if not videos:
@@ -5606,7 +5611,23 @@ def run_server():
 
 
 if __name__ == "__main__":
+    # Görev çubuğunda pythonw yerine uygulama ikonunun görünmesi için AppUserModelID ata
+    _taskbar_icon_path = None
+    try:
+        from app.services.taskbar_icon import set_app_user_model_id, get_desktop_icon_path
+        set_app_user_model_id("YouTubeAnalizPro.SaaS.V4")
+        _taskbar_icon_path = get_desktop_icon_path(BUNDLE_DIR)
+    except Exception:
+        pass
+
     init_db()
+
+    # Arka planda dış servis paketlerini güvenli aralıkta güncel tut
+    try:
+        from app.services.dependency_guard import schedule_background_upgrades
+        schedule_background_upgrades(APP_DIR)
+    except Exception:
+        pass
 
     # IF you want to move your old data (guest) to your new account (ID: 2)
     # remove the '#' sign at the beginning of the following line once and run:
@@ -5621,4 +5642,4 @@ if __name__ == "__main__":
         width=1050,
         height=900
     )
-    webview.start()
+    webview.start(icon=_taskbar_icon_path)
