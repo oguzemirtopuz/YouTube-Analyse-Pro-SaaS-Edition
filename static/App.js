@@ -357,13 +357,13 @@ function injectTooltipCSS() {
             bottom: calc(100% + 8px);
             left: 50%;
             transform: translateX(-50%);
-            background: #1e1b4b;
-            border: 1px solid #7c3aed;
-            color: #e2e8f0;
+            background: var(--surface);
+            border: 1px solid var(--line-strong);
+            color: var(--ink);
             font-size: 0.78rem;
             line-height: 1.5;
             padding: 8px 12px;
-            border-radius: 8px;
+            border-radius: 4px;
             width: 200px;
             max-width: 90vw;
             white-space: normal;
@@ -376,12 +376,12 @@ function injectTooltipCSS() {
             pointer-events: none;
             transition: opacity 0.18s;
             z-index: 9999;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
             font-weight: normal;
         }
         .tt:hover::after { opacity: 1; }
-        .tt-icon { font-size: 0.7rem; color: #7c3aed; background: rgba(124,58,237,0.15);
-                   border-radius: 50%; width: 14px; height: 14px; display: inline-flex;
+        .tt-icon { font-size: 0.7rem; color: var(--accent-text); background: var(--accent-soft);
+                   border: 1px solid var(--line); border-radius: 50%; width: 15px; height: 15px; display: inline-flex;
                    align-items: center; justify-content: center; flex-shrink: 0; }
     `;
     document.head.appendChild(style);
@@ -529,7 +529,7 @@ function showVerificationScreen(userId, email) {
                         ${t('verify')}
                     </button>
                     <button onclick="resendCode(${userId})" id="resend-btn"
-                        style="width:100%;margin-top:8px;background:transparent;border:1px solid #7c3aed;color:#a855f7;padding:10px;border-radius:8px;cursor:pointer;font-size:0.9rem;">
+                        class="retry-btn" style="margin-top:8px;">
                         ${t('resendBtn')}
                     </button>
                     <p style="color:#94a3b8;font-size:0.8rem;text-align:center;margin-top:12px;">
@@ -1085,14 +1085,14 @@ function renderSettings() {
 
         '<div class="settings-group" style="margin-top:25px;">' +
         '<div class="section-title">' + t('st_groq') + '</div>' +
-        '<p style="font-size:0.85rem;color:#94a3b8;margin-bottom:12px;">' + t('groqLinkDesc') + ' <a href="https://console.groq.com" target="_blank" style="color:#a855f7;">console.groq.com</a></p>' +
+        '<p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">' + t('groqLinkDesc') + ' <a href="https://console.groq.com" target="_blank" style="color:var(--accent-text);">console.groq.com</a></p>' +
         '<input type="text" id="groq-key-input" placeholder="gsk_..." value="' + (state.groqKey || '') + '">' +
         '<button class="analyze-btn" style="padding:10px 20px;" onclick="saveGroqKeySettings(event)">' + t('save') + '</button>' +
         '</div>' +
 
         '<div class="settings-group" style="margin-top:25px;">' +
         '<div class="section-title">' + t('st_gemini') + '</div>' +
-        '<p style="font-size:0.85rem;color:#94a3b8;margin-bottom:12px;">' + t('geminiLinkDesc') + ' <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#a855f7;">aistudio.google.com</a></p>' +
+        '<p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">' + t('geminiLinkDesc') + ' <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent-text);">aistudio.google.com</a></p>' +
         '<input type="text" id="gemini-key-input" placeholder="AIzaSy..." value="' + (state.geminiKey || '') + '">' +
         '<button class="analyze-btn" style="padding:10px 20px;" onclick="saveGeminiKeySettings()">' + t('save') + '</button>' +
         '</div>' +
@@ -1200,7 +1200,7 @@ function renderContentFinder() {
         contentHTML = `
             <div style="text-align:center;padding:60px 20px;">
                 <div class="spinner"></div>
-                <h2 style="margin-top:20px;font-size:1.5rem;background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                <h2 style="margin-top:20px;font-size:1.3rem;color:var(--ink);font-weight:700;">
                     ${t('scan1')}
                 </h2>
                 <p style="color:#94a3b8;margin-top:10px;">${t('scan2')}</p>
@@ -1230,10 +1230,10 @@ function renderContentFinder() {
                 aiCards = `<div style="display:flex;flex-direction:column;gap:16px;">
                     ${data.ai_ideas.map(idea => `
                         <div class="ai-idea-card">
-                            <h4 style="color:white;font-size:1.1rem;margin-bottom:10px;border-bottom:1px solid rgba(168,85,247,0.2);padding-bottom:8px;">💡 ${idea.title || 'Yeni Fikir'}</h4>
+                            <h4 style="color:var(--ink);font-size:1rem;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px;">${idea.title || 'Yeni Fikir'}</h4>
                             <div style="margin-bottom:8px;">
-                                <span style="font-size:0.8rem;color:#f59e0b;font-weight:bold;display:block;text-transform:uppercase;">${t('hookLabel')}</span>
-                                <span style="font-size:0.9rem;color:#d8b4fe;">"${idea.hook || ''}"</span>
+                                <span style="font-size:0.78rem;color:var(--warn);font-weight:600;display:block;text-transform:uppercase;">${t('hookLabel')}</span>
+                                <span style="font-size:0.9rem;color:var(--ink);">"${idea.hook || ''}"</span>
                             </div>
                             <div>
                                 <span style="font-size:0.8rem;color:#10b981;font-weight:bold;display:block;text-transform:uppercase;">${t('thumbLabel')}</span>
@@ -1323,16 +1323,16 @@ function renderCreateChannel() {
             <textarea id="purpose" placeholder="${t('chPurpPh')}">${escapeHTML(ch.purpose || '')}</textarea>
 
             <div style="margin-top:20px;">
-                <label style="display:flex;align-items:center;gap:8px;font-weight:700;color:#a855f7;font-size:1rem;margin-bottom:8px;">
-                    🧠 AI Koç Özel Talimatları (Hafıza)
+                <label style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:0.95rem;margin-bottom:6px;">
+                    AI Koç Özel Talimatları (Hafıza)
                 </label>
-                <p style="font-size:0.82rem;color:#94a3b8;margin-bottom:8px;line-height:1.5;">
+                <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;line-height:1.5;">
                     AI Koç'un bu kanal için her zaman hatırlamasını istediğin özel kuralları buraya yaz.<br>
                     <em>Örnek: "Ben asla Rocket League oynamam, sadece L4D2 oynarım." veya "Kanalımın dili her zaman Türkçedir."</em>
                 </p>
                 <textarea id="channelRules"
                     placeholder="AI Koç'un bu kanalı tanıması için özel talimatlar... (isteğe bağlı)"
-                    style="min-height:110px;border-color:rgba(168,85,247,0.4);background:rgba(88,28,135,0.08);">${escapeHTML(ch.channel_rules || '')}</textarea>
+                    style="min-height:110px;">${escapeHTML(ch.channel_rules || '')}</textarea>
             </div>
 
             <button class="analyze-btn" onclick="saveChannel()" style="margin-top:20px;">
@@ -1502,14 +1502,14 @@ function renderChannelSelection() {
             <p class="subtitle">${t('chListSub')}</p>
             <div style="display:flex;flex-direction:column;gap:15px;">
                 ${state.channels.map(ch => `
-                    <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(30,20,50,0.8);border:1px solid #6b21a8;border-radius:12px;padding:10px;">
-                        <div style="flex:1;cursor:pointer;font-size:1.2rem;font-weight:bold;color:white;padding:10px;" onclick="selectChannel(${ch.id})">
-                            📺 ${ch.name} <span style="font-size:0.9rem;color:#a855f7;">(${ch.content_type || 'Genel'})</span>
+                    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;gap:12px;">
+                        <div style="flex:1;cursor:pointer;font-size:1rem;font-weight:600;color:var(--ink);padding:4px 0;" onclick="selectChannel(${ch.id})">
+                            ${escapeHTML(ch.name)} <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">(${escapeHTML(ch.content_type) || 'Genel'})</span>
                         </div>
                         <div style="display:flex;gap:8px;">
-                            <button onclick="exportChannelPDF(${ch.id})" style="background:#22c55e;border:none;padding:8px 12px;border-radius:6px;color:white;cursor:pointer;font-weight:bold;">${t('repBtn')}</button>
-                            <button onclick="startEditChannel(${ch.id})" style="background:#f59e0b;border:none;padding:8px 12px;border-radius:6px;color:white;cursor:pointer;font-weight:bold;">${t('editBtn')}</button>
-                            <button onclick="deleteChannel(${ch.id})" style="background:#ef4444;border:none;padding:8px 12px;border-radius:6px;color:white;cursor:pointer;font-weight:bold;">${t('delBtn')}</button>
+                            <button class="btn-inspect" onclick="exportChannelPDF(${ch.id})">${t('repBtn')}</button>
+                            <button class="btn-inspect" onclick="startEditChannel(${ch.id})">${t('editBtn')}</button>
+                            <button class="btn-delete-row" onclick="deleteChannel(${ch.id})">${t('delBtn')}</button>
                         </div>
                     </div>
                 `).join('')}
@@ -1532,43 +1532,43 @@ function renderFormScreen() {
         <div class="main-container">
             <h1>${t('formTitle')}</h1>
             <p class="subtitle">${t('formSub')}</p>
-            <div style="display:flex;gap:12px;margin-bottom:20px;justify-content:center;">
-                <button class="analyze-btn" style="flex:1;${!isShorts ? '' : 'opacity:0.6;background:linear-gradient(90deg,#6b21a8,#9333ea);'}" onclick="state.mode='long';render();">${t('longVid')}</button>
-                <button class="analyze-btn" style="flex:1;${isShorts ? '' : 'opacity:0.6;background:linear-gradient(90deg,#6b21a8,#9333ea);'}" onclick="state.mode='shorts';render();">${t('shorts')}</button>
+            <div style="display:flex;gap:8px;margin-bottom:20px;">
+                <button class="${!isShorts ? 'analyze-btn' : 'retry-btn'}" style="flex:1;margin-top:0;" onclick="state.mode='long';render();">${t('longVid')}</button>
+                <button class="${isShorts ? 'analyze-btn' : 'retry-btn'}" style="flex:1;margin-top:0;" onclick="state.mode='shorts';render();">${t('shorts')}</button>
             </div>
-            <div style="background:rgba(0,0,0,0.3);padding:15px;border-radius:10px;margin-bottom:20px;border:1px solid ${isPro ? '#f59e0b' : '#333'};cursor:pointer;" onclick="state.proMode=!state.proMode;render();">
+            <div style="background:var(--surface);padding:14px 16px;border-radius:4px;margin-bottom:20px;border:1px solid ${isPro ? 'var(--accent)' : 'var(--line)'};cursor:pointer;" onclick="state.proMode=!state.proMode;render();">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="color:${isPro ? '#f59e0b' : 'white'};font-size:1.1rem;">${t('proMode')}</strong>
-                    <span style="font-size:1.5rem;">${isPro ? '☑️' : '⬛'}</span>
+                    <strong style="color:${isPro ? 'var(--accent-text)' : 'var(--ink)'};font-size:0.95rem;">${t('proMode')}</strong>
+                    <span style="font-size:0.85rem;font-weight:600;color:${isPro ? 'var(--accent-text)' : 'var(--muted)'};">${isPro ? 'Açık' : 'Kapalı'}</span>
                 </div>
-                <p style="font-size:0.85rem;margin-top:5px;color:#aaa;">${t('proDesc')}</p>
+                <p style="font-size:0.82rem;margin-top:4px;color:var(--muted);">${t('proDesc')}</p>
             </div>
             <div class="section-title">${t('fileIn')}</div>
             <label class="file-label">${t('vidLbl')}</label>
             
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                <label for="video" style="background:linear-gradient(90deg,#7c3aed,#a855f7);color:white;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:bold;white-space:nowrap;">
-                    📁 ${state.lang==='en' ? 'Choose File' : state.lang==='es' ? 'Seleccionar' : 'Dosya Seç'}
+                <label for="video" class="file-pick-btn">
+                    ${state.lang==='en' ? 'Choose File' : state.lang==='es' ? 'Seleccionar' : 'Dosya Seç'}
                 </label>
                 <input type="file" id="video" accept="video/mp4" required style="display:none;" onchange="document.getElementById('video-name').textContent=this.files[0]?this.files[0].name:'${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo' : 'Dosya seçilmedi'}'">
-                <span id="video-name" style="color:#94a3b8;font-size:0.85rem;">${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo seleccionado' : 'Dosya seçilmedi'}</span>
+                <span id="video-name" style="color:var(--muted);font-size:0.85rem;">${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo seleccionado' : 'Dosya seçilmedi'}</span>
             </div>
             ${!isShorts ? `
             <label class="file-label">${t('thumbLbl')}</label>
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                <label for="thumb" style="background:linear-gradient(90deg,#7c3aed,#a855f7);color:white;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:bold;white-space:nowrap;">
-                    📁 ${state.lang==='en' ? 'Choose File' : state.lang==='es' ? 'Seleccionar' : 'Dosya Seç'}
+                <label for="thumb" class="file-pick-btn">
+                    ${state.lang==='en' ? 'Choose File' : state.lang==='es' ? 'Seleccionar' : 'Dosya Seç'}
                 </label>
                 <input type="file" id="thumb" accept="image/*" style="display:none;" onchange="document.getElementById('thumb-name').textContent=this.files[0]?this.files[0].name:'${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo' : 'Dosya seçilmedi'}'">
-                <span id="thumb-name" style="color:#94a3b8;font-size:0.85rem;">${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo seleccionado' : 'Dosya seçilmedi'}</span>
+                <span id="thumb-name" style="color:var(--muted);font-size:0.85rem;">${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo seleccionado' : 'Dosya seçilmedi'}</span>
             </div>` : ''}
             <label class="file-label">${t('csvLbl')}${isShorts ? (state.lang==='en' ? ' (optional)' : state.lang==='es' ? ' (opcional)' : ' (isteğe bağlı)') : ''}</label>
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                <label for="csv" style="background:linear-gradient(90deg,#7c3aed,#a855f7);color:white;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:bold;white-space:nowrap;">
-                    📁 ${state.lang==='en' ? 'Choose File' : state.lang==='es' ? 'Seleccionar' : 'Dosya Seç'}
+                <label for="csv" class="file-pick-btn">
+                    ${state.lang==='en' ? 'Choose File' : state.lang==='es' ? 'Seleccionar' : 'Dosya Seç'}
                 </label>
                 <input type="file" id="csv" accept=".csv" style="display:none;" onchange="document.getElementById('csv-name').textContent=this.files[0]?this.files[0].name:'${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo' : 'Dosya seçilmedi'}'">
-                <span id="csv-name" style="color:#94a3b8;font-size:0.85rem;">${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo seleccionado' : 'Dosya seçilmedi'}</span>
+                <span id="csv-name" style="color:var(--muted);font-size:0.85rem;">${state.lang==='en' ? 'No file selected' : state.lang==='es' ? 'Ningún archivo seleccionado' : 'Dosya seçilmedi'}</span>
             </div>
             <div class="section-title" style="margin-top:20px;">${t('compAna')}</div>
             <p style="font-size:0.85rem;color:#aaa;margin-top:-10px;margin-bottom:10px;">${t('compDesc')}</p>
@@ -1717,9 +1717,9 @@ function renderResultScreen() {
         <div class="ai-idea-card" style="margin-bottom:14px;padding:0;overflow:hidden;">
             <div style="position:relative;aspect-ratio:16/9;background:#000;">
                 ${thumbHTML}
-                <div style="position:absolute;top:.5rem;left:.5rem;background:linear-gradient(135deg,#9333ea,#db2777);color:#fff;
-                    font-weight:700;font-size:.7rem;padding:.2rem .6rem;border-radius:8px;display:flex;align-items:center;gap:.3rem;">
-                    🔥 #${seg.rank || (idx + 1)}
+                <div style="position:absolute;top:.5rem;left:.5rem;background:var(--accent);color:var(--on-accent);
+                    font-weight:700;font-size:.7rem;padding:.2rem .6rem;border-radius:4px;display:flex;align-items:center;gap:.3rem;">
+                    #${seg.rank || (idx + 1)}
                 </div>
                 <div style="position:absolute;bottom:.5rem;right:.5rem;background:rgba(0,0,0,.8);color:#fff;
                     font-family:'Courier New',monospace;font-size:.72rem;padding:.2rem .5rem;border-radius:6px;">
@@ -1727,8 +1727,8 @@ function renderResultScreen() {
                 </div>
             </div>
             <div style="padding:14px;">
-                <div style="height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-bottom:10px;overflow:hidden;">
-                    <div style="height:100%;border-radius:2px;background:linear-gradient(90deg,#a855f7,#ec4899);width:${Math.min(100, scorePercent)}%"></div>
+                <div style="height:3px;background:var(--line);border-radius:2px;margin-bottom:10px;overflow:hidden;">
+                    <div style="height:100%;border-radius:2px;background:var(--accent);width:${Math.min(100, scorePercent)}%"></div>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
                     <span class="velocity-badge">⏱️ ${seg.suggested_duration}s · ${t('peak_label')}: ${poeFormatTime(seg.peakTime || seg.start_sec)}</span>
@@ -1750,16 +1750,16 @@ function renderResultScreen() {
     }).join('');
 
         const manualCutHTML = res.ffmpeg_available ? `
-            <div id="manualCutBox" style="margin-top:18px;background:rgba(139,92,246,0.1);border:1px dashed #7c3aed;border-radius:10px;padding:14px 16px;">
-                <div style="color:#c4b5fd;font-weight:bold;margin-bottom:10px;font-size:0.95rem;">${t('manualCut')}</div>
+            <div id="manualCutBox" style="margin-top:18px;background:var(--bg);border:1px dashed var(--line-strong);border-radius:4px;padding:14px 16px;">
+                <div style="color:var(--ink);font-weight:600;margin-bottom:10px;font-size:0.9rem;">${t('manualCut')}</div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <label style="color:#e2e8f0;font-size:0.88rem;">${t('start')}</label>
-                    <input id="manualStart" type="text" placeholder="1:08" style="width:90px;background:#1e1b4b;border:1px solid #6d28d9;color:white;padding:6px 8px;border-radius:6px;font-size:0.9rem;"/>
-                    <label style="color:#e2e8f0;font-size:0.88rem;">${t('end')}</label>
-                    <input id="manualEnd" type="text" placeholder="1:19" style="width:90px;background:#1e1b4b;border:1px solid #6d28d9;color:white;padding:6px 8px;border-radius:6px;font-size:0.9rem;"/>
-                    <button id="manualCutBtn" onclick="createManualShort(this)" style="background:linear-gradient(90deg,#7c3aed,#a855f7);border:none;color:white;padding:7px 18px;border-radius:7px;font-weight:bold;cursor:pointer;font-size:0.9rem;">${t('cutDl')}</button>
+                    <label style="color:var(--muted);font-size:0.85rem;">${t('start')}</label>
+                    <input id="manualStart" type="text" placeholder="1:08" style="width:90px;margin-bottom:0;padding:6px 8px;font-size:0.9rem;"/>
+                    <label style="color:var(--muted);font-size:0.85rem;">${t('end')}</label>
+                    <input id="manualEnd" type="text" placeholder="1:19" style="width:90px;margin-bottom:0;padding:6px 8px;font-size:0.9rem;"/>
+                    <button id="manualCutBtn" onclick="createManualShort(this)" class="create-short-btn">${t('cutDl')}</button>
                 </div>
-                <div style="color:#9ca3af;font-size:0.78rem;margin-top:7px;">${t('cutTip')}</div>
+                <div style="color:var(--muted);font-size:0.78rem;margin-top:7px;">${t('cutTip')}</div>
             </div>` : '';
 
         shortsHTML = `<div class="viral-box">
@@ -1774,18 +1774,18 @@ function renderResultScreen() {
     const videoModalHTML = `
         <div id="videoModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;flex-direction:column;gap:16px;">
             <button onclick="closeVideoModal()" style="position:absolute;top:18px;right:22px;background:#ef4444;border:none;color:white;font-size:1.4rem;font-weight:bold;border-radius:50%;width:44px;height:44px;cursor:pointer;z-index:10000;">✕</button>
-            <p style="color:#a855f7;font-weight:bold;font-size:1rem;margin:0;">${t('clipPrev')}</p>
-            <video id="modalVideo" style="max-width:90vw;max-height:78vh;border-radius:12px;border:2px solid #6b21a8;background:#000;" controls controlslist="nofullscreen nodownload" disablepictureinpicture></video>
-            <a id="modalDownloadBtn" href="#" download style="background:linear-gradient(90deg,#16a34a,#22c55e);color:white;padding:10px 28px;border-radius:8px;font-weight:bold;font-size:1rem;text-decoration:none;">${t('dlPc')}</a>
+            <p style="color:var(--ink);font-weight:600;font-size:0.95rem;margin:0;background:var(--surface);padding:6px 14px;border-radius:4px;border:1px solid var(--line);">${t('clipPrev')}</p>
+            <video id="modalVideo" style="max-width:90vw;max-height:78vh;border-radius:4px;border:1px solid var(--line-strong);background:#000;" controls controlslist="nofullscreen nodownload" disablepictureinpicture></video>
+            <a id="modalDownloadBtn" href="#" download style="background:var(--accent);color:var(--on-accent);padding:10px 24px;border-radius:4px;font-weight:600;font-size:0.9rem;text-decoration:none;">${t('dlPc')}</a>
         </div>`;
 
     const comp = res.competitor_data;
     let compHTML = '';
     const myVideoHTML = state.videoFile ? `
-            <div style="margin-top:16px;background:rgba(0,0,0,0.4);border:1px solid rgba(168,85,247,0.3);border-radius:10px;overflow:hidden;">
-                <div style="padding:8px 12px;font-size:0.78rem;color:#a78bfa;font-weight:bold;background:rgba(168,85,247,0.1);display:flex;align-items:center;gap:6px;">
-                    🎬 ${t('you')} — ${res.title || 'Videon'}
-                    <span style="font-size:0.7rem;color:#6b7280;font-weight:normal;">(Manuel kesme için saniyeleri buradan takip et)</span>
+            <div style="margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden;">
+                <div style="padding:8px 12px;font-size:0.78rem;color:var(--ink);font-weight:600;background:var(--surface-subtle);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;">
+                    ${t('you')} — ${res.title || 'Videon'}
+                    <span style="font-size:0.72rem;color:var(--muted);font-weight:400;">(Manuel kesme için saniyeleri buradan takip et)</span>
                 </div>
                 <video id="reference-player"
                     src="${getVideoObjectURL()}"
@@ -1797,19 +1797,19 @@ function renderResultScreen() {
             </div>` : '';
 
     if (comp) {
-        const killSwitchHTML = res.kill_switch_active ? `<div style="background:rgba(239,68,68,0.15);border:2px solid #ef4444;padding:14px 18px;border-radius:10px;margin-top:12px;"><strong style="color:#ef4444;">${t('killSwitchWarn')}</strong><br><span style="color:#fca5a5;font-size:0.9rem;">${t('killSwitchDesc')}</span></div>` : `<div style="text-align:center;margin-top:12px;font-size:0.95rem;color:#e2e8f0;background:rgba(0,0,0,0.3);padding:10px;border-radius:8px;">🎯 <em>${t('aiScanned')}</em></div>`;
+        const killSwitchHTML = res.kill_switch_active ? `<div style="background:var(--err-soft);border:1px solid var(--err);padding:12px 14px;border-radius:4px;margin-top:12px;"><strong style="color:var(--err);">${t('killSwitchWarn')}</strong><br><span style="color:var(--ink);font-size:0.88rem;">${t('killSwitchDesc')}</span></div>` : `<div style="text-align:center;margin-top:12px;font-size:0.88rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:9px;border-radius:4px;"><em>${t('aiScanned')}</em></div>`;
 
         compHTML = `
-            <div style="background:linear-gradient(135deg,#1e1b4b,#312e81);border:2px solid #6366f1;padding:20px;border-radius:12px;margin-top:25px;box-shadow:0 4px 15px rgba(99,102,241,0.3);">
-                <div style="text-align:center;margin-bottom:15px;">
-                    <span class="tt" data-tip="${state.lang==='en' ? 'AI found your competitor and analyzed their tags, title strategy and engagement. Check the PDF for full details.' : state.lang==='es' ? 'La IA encontró a tu competidor y analizó sus etiquetas, estrategia de título e interacción. Consulta el PDF para más detalles.' : 'AI rakibini buldu ve etiketlerini, başlık stratejisini ve etkileşimini analiz etti. Tam detaylar için PDF\'i incele.'}" style="background:#ef4444;color:white;padding:5px 15px;border-radius:20px;font-weight:bold;font-size:0.9rem;cursor:help;">
+            <div style="background:var(--surface);border:1px solid var(--line);padding:20px;border-radius:4px;margin-top:20px;">
+                <div style="text-align:center;margin-bottom:14px;">
+                    <span class="tt" data-tip="${state.lang==='en' ? 'AI found your competitor and analyzed their tags, title strategy and engagement. Check the PDF for full details.' : state.lang==='es' ? 'La IA encontró a tu competidor y analizó sus etiquetas, estrategia de título e interacción. Consulta el PDF para más detalles.' : 'AI rakibini buldu ve etiketlerini, başlık stratejisini ve etkileşimini analiz etti. Tam detaylar için PDF\'i incele.'}" style="background:var(--accent-soft);color:var(--accent-text);border:1px solid var(--accent);padding:4px 12px;border-radius:4px;font-weight:600;font-size:0.82rem;cursor:help;">
                         ${t('compActive')} <span class="tt-icon">?</span>
                     </span>
                 </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <div style="flex:1;text-align:center;"><div style="font-size:2.5rem;margin-bottom:5px;">😎</div><strong style="color:#a855f7;font-size:1.1rem;">${t('you')}</strong></div>
-                    <div style="font-size:2.5rem;font-weight:900;color:#f59e0b;font-style:italic;">VS</div>
-                    <div style="flex:1;text-align:center;"><div style="font-size:2.5rem;margin-bottom:5px;">🥷</div><strong style="color:#ef4444;font-size:1.1rem;">${(comp.channel || '').toUpperCase()}</strong><div style="font-size:0.8rem;color:#aaa;margin-top:3px;">🔥 ${(comp.views || 0).toLocaleString()} ${t('compViews')}</div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                    <div style="flex:1;text-align:center;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);"><strong style="color:var(--ink);font-size:1rem;">${t('you')}</strong></div>
+                    <div style="font-size:1.1rem;font-weight:700;color:var(--muted);">VS</div>
+                    <div style="flex:1;text-align:center;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);"><strong style="color:var(--accent-text);font-size:1rem;">${(comp.channel || '').toUpperCase()}</strong><div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">${(comp.views || 0).toLocaleString()} ${t('compViews')}</div></div>
                 </div>
                 ${killSwitchHTML}
                 ${myVideoHTML}
@@ -1821,9 +1821,9 @@ function renderResultScreen() {
             : res.competitor_status === 'lookup_failed' ? 'compLookupFailed'
             : 'compNoMatch';
         compHTML = `
-            <div style="background:rgba(30,27,75,0.6);border:1px solid rgba(99,102,241,0.45);padding:18px 20px;border-radius:12px;margin-top:25px;">
-                <div style="font-weight:bold;color:#a5b4fc;font-size:1rem;margin-bottom:6px;">🔍 ${t('compSkipped')}</div>
-                <div style="color:#cbd5e1;font-size:0.9rem;line-height:1.5;">${t(noCompKey)}</div>
+            <div style="background:var(--surface);border:1px solid var(--line);padding:16px 18px;border-radius:4px;margin-top:20px;">
+                <div style="font-weight:600;color:var(--ink);font-size:0.95rem;margin-bottom:4px;">${t('compSkipped')}</div>
+                <div style="color:var(--muted);font-size:0.88rem;line-height:1.5;">${t(noCompKey)}</div>
                 ${myVideoHTML}
             </div>`;
     }
@@ -2088,7 +2088,8 @@ function drawViralTimeline(canvasId, combined, moments, duration, currentTime) {
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = '#0a1224'; ctx.fillRect(0, 0, w, h);
+    const isDarkTheme = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
+    ctx.fillStyle = isDarkTheme ? '#15171A' : '#FAFAFA'; ctx.fillRect(0, 0, w, h);
     const maxH = h * 0.42;
     ctx.beginPath();
     combined.forEach((s, i) => {
@@ -2101,24 +2102,26 @@ function drawViralTimeline(canvasId, combined, moments, duration, currentTime) {
     }
     ctx.closePath();
     const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, 'rgba(168,85,247,.45)'); grad.addColorStop(0.5, 'rgba(168,85,247,.08)'); grad.addColorStop(1, 'rgba(168,85,247,.45)');
+    grad.addColorStop(0, isDarkTheme ? 'rgba(154,161,173,0.4)' : 'rgba(85,91,104,0.32)');
+    grad.addColorStop(0.5, isDarkTheme ? 'rgba(154,161,173,0.1)' : 'rgba(85,91,104,0.08)');
+    grad.addColorStop(1, isDarkTheme ? 'rgba(154,161,173,0.4)' : 'rgba(85,91,104,0.32)');
     ctx.fillStyle = grad; ctx.fill();
     ctx.beginPath();
     combined.forEach((s, i) => {
         const x = (i / combined.length) * w, bh = s * maxH;
         if (i === 0) ctx.moveTo(x, h / 2 - bh); else ctx.lineTo(x, h / 2 - bh);
     });
-    ctx.strokeStyle = 'rgba(168,85,247,.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = isDarkTheme ? '#9AA1AD' : '#555B68'; ctx.lineWidth = 1.5; ctx.stroke();
     if (moments && moments.length) {
         moments.forEach(m => {
             if (!duration) return;
             const x = (m.peakTime / duration) * w;
-            const grd = ctx.createRadialGradient(x, h / 2, 0, x, h / 2, 28);
-            grd.addColorStop(0, 'rgba(236,72,153,.35)'); grd.addColorStop(1, 'rgba(236,72,153,0)');
-            ctx.fillStyle = grd; ctx.fillRect(x - 28, 0, 56, h);
-            ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 2;
+            const grd = ctx.createRadialGradient(x, h / 2, 0, x, h / 2, 24);
+            grd.addColorStop(0, 'rgba(200,30,40,0.28)'); grd.addColorStop(1, 'rgba(200,30,40,0)');
+            ctx.fillStyle = grd; ctx.fillRect(x - 24, 0, 48, h);
+            ctx.strokeStyle = '#C81E28'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-            ctx.beginPath(); ctx.arc(x, 7, 4, 0, Math.PI * 2); ctx.fillStyle = '#ec4899'; ctx.fill();
+            ctx.beginPath(); ctx.arc(x, 7, 4, 0, Math.PI * 2); ctx.fillStyle = '#C81E28'; ctx.fill();
         });
     }
     if (duration > 0 && currentTime !== undefined) {
@@ -2420,7 +2423,8 @@ async function createManualShort(btn) {
             if (cutBox) {
                 const newBtn = document.createElement('button');
                 newBtn.textContent = t('cutDl');
-                newBtn.style.cssText = 'background:linear-gradient(90deg,#7c3aed,#a855f7);border:none;color:white;padding:7px 18px;border-radius:7px;font-weight:bold;cursor:pointer;font-size:0.9rem;margin-top:6px;';
+                newBtn.className = 'create-short-btn';
+                newBtn.style.marginTop = '6px';
                 newBtn.onclick = () => createManualShort(newBtn);
                 btn.insertAdjacentElement('afterend', newBtn);
             }
@@ -2681,21 +2685,21 @@ function renderChatbot() {
         bodyHTML = `
             <div style="padding:18px;display:flex;flex-direction:column;gap:11px;height:calc(100% - 48px);justify-content:center;">
                 <div style="text-align:center;font-size:2rem;">🤖</div>
-                <div style="font-weight:bold;text-align:center;color:#f0abfc;font-size:1rem;">${t('aiCoachSetup')}</div>
-                <div style="font-size:0.82rem;color:#c4b5fd;text-align:center;line-height:1.5;">${t('aiCoachSetupDesc')}</div>
-                <div style="background:rgba(139,92,246,0.15);border:1px solid #7c3aed;border-radius:8px;padding:11px;font-size:0.8rem;color:#ddd;line-height:1.8;">
-                    1️⃣ <a href="https://console.groq.com" target="_blank" style="color:#a78bfa;">console.groq.com</a>'a git<br/>
-                    2️⃣ Google ile kayıt ol (ücretsiz)<br/>
-                    3️⃣ <b>API Keys → Create API Key</b><br/>
-                    4️⃣ Key'i kopyala, buraya yapıştır
+                <div style="font-weight:700;text-align:center;color:var(--ink);font-size:1rem;">${t('aiCoachSetup')}</div>
+                <div style="font-size:0.82rem;color:var(--muted);text-align:center;line-height:1.5;">${t('aiCoachSetupDesc')}</div>
+                <div style="background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px;font-size:0.8rem;color:var(--ink);line-height:1.8;">
+                    1. <a href="https://console.groq.com" target="_blank" style="color:var(--accent-text);">console.groq.com</a>'a git<br/>
+                    2. Google ile kayıt ol (ücretsiz)<br/>
+                    3. <b>API Keys → Create API Key</b><br/>
+                    4. Key'i kopyala, buraya yapıştır
                 </div>
-                <input type="text" id="groqKeyInput" placeholder="gsk_..." style="padding:9px;background:#1e1b4b;border:1px solid #6d28d9;color:white;border-radius:7px;font-size:0.85rem;outline:none;"/>
-                <button id="saveKeyBtn" onclick="saveGroqKeySettings(event)" style="padding:10px;background:linear-gradient(90deg,#7c3aed,#ec4899);border:none;color:white;border-radius:7px;font-weight:bold;cursor:pointer;font-size:0.9rem;">${t('saveStartBtn')}</button>
+                <input type="text" id="groqKeyInput" placeholder="gsk_..." style="padding:9px;margin-bottom:0;font-size:0.85rem;"/>
+                <button id="saveKeyBtn" onclick="saveGroqKeySettings(event)" class="analyze-btn" style="margin-top:0;">${t('saveStartBtn')}</button>
             </div>`;
     } else {
         const formatMsg = (text) => text
             .replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/\*\*(.*?)\*\*/g, '<b style="color:#f0abfc;">$1</b>')
+            .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
             .replace(/\*(.*?)\*/g, '<i>$1</i>')
             .replace(/^[-•] /gm, '• ')
             .replace(/\n/g, '<br/>');
@@ -2708,40 +2712,39 @@ function renderChatbot() {
 
         const sessionsHTML = chatSessions.length > 0
             ? chatSessions.map(s => `
-                <div onclick="loadSession(${s.id})" style="padding:8px 10px;border-radius:8px;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:space-between;gap:6px;background:${s.id === currentSessionId ? 'rgba(139,92,246,0.3)' : 'rgba(255,255,255,0.05)'};border:1px solid ${s.id === currentSessionId ? '#7c3aed' : 'transparent'};margin-bottom:4px;"
-                    onmouseover="this.style.background='rgba(139,92,246,0.2)'" onmouseout="this.style.background='${s.id === currentSessionId ? 'rgba(139,92,246,0.3)' : 'rgba(255,255,255,0.05)'}'">
-                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;color:#e2e8f0;">💬 ${s.title}</span>
-                    <span onclick="deleteSession(${s.id},event)" style="color:#ef4444;font-size:0.9rem;flex-shrink:0;padding:2px 5px;border-radius:4px;" onmouseover="this.style.background='rgba(239,68,68,0.2)'" onmouseout="this.style.background='transparent'">🗑</span>
+                <div onclick="loadSession(${s.id})" style="padding:8px 10px;border-radius:4px;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:space-between;gap:6px;background:${s.id === currentSessionId ? 'var(--accent-soft)' : 'transparent'};border:1px solid ${s.id === currentSessionId ? 'var(--accent)' : 'var(--line)'};margin-bottom:4px;color:var(--ink);">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${s.title}</span>
+                    <span onclick="deleteSession(${s.id},event)" style="color:var(--err);font-size:0.85rem;flex-shrink:0;padding:2px 5px;border-radius:4px;">×</span>
                 </div>`).join('')
-            : `<div style="color:#6b7280;font-size:0.8rem;text-align:center;padding:10px;">${t('emptyChat')}</div>`;
+            : `<div style="color:var(--muted);font-size:0.8rem;text-align:center;padding:10px;">${t('emptyChat')}</div>`;
 
         const sidePanel = `
-            <div style="position:absolute;top:0;left:0;bottom:0;width:${chatSideOpen ? '200px' : '0'};overflow:hidden;background:#0f0a1a;border-right:${chatSideOpen ? '1px solid #2d1b4e' : 'none'};transition:width 0.25s;display:flex;flex-direction:column;z-index:2;">
+            <div style="position:absolute;top:0;left:0;bottom:0;width:${chatSideOpen ? '200px' : '0'};overflow:hidden;background:var(--surface-subtle);border-right:${chatSideOpen ? '1px solid var(--line)' : 'none'};transition:width 0.2s;display:flex;flex-direction:column;z-index:2;">
                 ${chatSideOpen ? `
-                <div style="padding:10px 10px 6px;font-size:0.78rem;font-weight:bold;color:#a78bfa;border-bottom:1px solid #2d1b4e;">${t('chatHist')}</div>
+                <div style="padding:10px 10px 6px;font-size:0.78rem;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line);">${t('chatHist')}</div>
                 <div style="flex:1;overflow-y:auto;padding:8px;">${sessionsHTML}</div>
-                <div style="padding:8px;border-top:1px solid #2d1b4e;">
-                    <button onclick="newChatSession()" style="width:100%;padding:7px;background:linear-gradient(90deg,#7c3aed,#ec4899);border:none;color:white;border-radius:7px;font-size:0.8rem;font-weight:bold;cursor:pointer;">${t('newChatBtn')}</button>
+                <div style="padding:8px;border-top:1px solid var(--line);">
+                    <button onclick="newChatSession()" class="analyze-btn" style="padding:7px;margin-top:0;font-size:0.8rem;">${t('newChatBtn')}</button>
                 </div>` : ''}
             </div>`;
 
         bodyHTML = `
             <div style="flex:1;display:flex;overflow:hidden;position:relative;">
                 ${sidePanel}
-                <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;margin-left:${chatSideOpen ? '200px' : '0'};transition:margin-left 0.25s;">
+                <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;margin-left:${chatSideOpen ? '200px' : '0'};transition:margin-left 0.2s;">
                     <div id="chatMsgs" style="flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:3px;">${msgsHTML}</div>
-                    <div style="padding:8px 10px;border-top:1px solid #2d1b4e;display:flex;flex-direction:column;gap:6px;">
-                        <div id="chat-file-preview" style="display:none;padding:6px 10px;background:rgba(139,92,246,0.15);border:1px solid #7c3aed;border-radius:8px;font-size:0.78rem;color:#d8b4fe;align-items:center;justify-content:space-between;gap:8px;">
-                            <span id="chat-file-name">📎 dosya</span>
-                            <span onclick="removeChatFile()" style="cursor:pointer;color:#ef4444;font-size:1rem;">✕</span>
+                    <div style="padding:8px 10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;">
+                        <div id="chat-file-preview" style="display:none;padding:6px 10px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:4px;font-size:0.78rem;color:var(--ink);align-items:center;justify-content:space-between;gap:8px;">
+                            <span id="chat-file-name">dosya</span>
+                            <span onclick="removeChatFile()" style="cursor:pointer;color:var(--err);font-size:1rem;">×</span>
                         </div>
                         <div style="display:flex;gap:6px;align-items:flex-end;">
-                            <label for="chatFileInput" style="cursor:pointer;padding:8px;background:rgba(139,92,246,0.2);border:1px solid #6d28d9;border-radius:8px;font-size:1rem;flex-shrink:0;height:36px;display:flex;align-items:center;" title="Görsel veya dosya ekle">📎</label>
+                            <label for="chatFileInput" class="btn-inspect" style="flex-shrink:0;height:36px;display:flex;align-items:center;font-size:0.8rem;" title="Görsel veya dosya ekle">Ek</label>
                             <input type="file" id="chatFileInput" accept="image/*,.csv,.txt,.pdf" style="display:none;" onchange="handleChatFile(this)">
                             <textarea id="chatInput" placeholder="${t('chatPh')}"
                                 onkeypress="chatKeyPress(event)" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'" rows="1"
-                                style="flex:1;padding:8px 10px;background:#1e1b4b;border:1px solid #6d28d9;color:white;border-radius:8px;font-size:0.85rem;resize:none;overflow-y:auto;max-height:100px;outline:none;font-family:inherit;line-height:1.4;"></textarea>
-                            <button onclick="sendChat()" style="padding:8px 13px;background:linear-gradient(90deg,#7c3aed,#ec4899);border:none;color:white;border-radius:8px;cursor:pointer;font-size:1.1rem;flex-shrink:0;height:36px;">➤</button>
+                                style="flex:1;margin-bottom:0;padding:8px 10px;font-size:0.85rem;resize:none;overflow-y:auto;max-height:100px;min-height:36px;line-height:1.4;"></textarea>
+                            <button onclick="sendChat()" class="analyze-btn" style="width:auto;margin-top:0;padding:0 13px;height:36px;font-size:0.82rem;flex-shrink:0;">Gönder</button>
                         </div>
                     </div>
                 </div>
